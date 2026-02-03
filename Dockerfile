@@ -10,4 +10,6 @@ RUN /bin/sh -c "echo '{}' > ./config.yaml"
 COPY --from=builder /usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages
 RUN adduser -D facebed
 USER facebed
+ARG LAST_COMMIT_HASH
+ENV LAST_COMMIT_HASH=${LAST_COMMIT_HASH}
 CMD ["python3.14", "./facebed.py", "-c", "./config.yaml"]

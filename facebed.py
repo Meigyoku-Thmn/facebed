@@ -35,8 +35,7 @@ WATCH_LINK = re.compile(r'^/*watch')
 GROUP_LINK = re.compile(r'^/groups/[a-zA-Z0-9-._]*')
 POST_LINK = re.compile(r'^/[a-zA-Z0-9-._]*/posts')
 
-with open('last_commit.yml', 'r', encoding='utf-8') as f:
-    last_commit = yaml.safe_load(f)
+LAST_COMMIT_HASH = os.getenv('LAST_COMMIT_HASH')
 
 CONFIG_STR = '''
 host: 0.0.0.0
@@ -605,8 +604,7 @@ def format_error_message_embed(original_url: str) -> str:
             <meta property="og:title" content="Log in or sign up to view">
             <meta property="og:description" content="See posts, photos and more on Facebook.\nIf viewable in incognito report to git.facebed.com.">
             <meta http-equiv="refresh" content="0; url={escape(original_url)}">
-            <!-- Last Commit Date: {last_commit['date']} -->
-            <!-- Last Commit Hash: {last_commit['hash']} -->
+            <!-- Last Commit Hash: {LAST_COMMIT_HASH} -->
         </head>
         </html>''')
 
@@ -663,8 +661,7 @@ def format_reel_post_embed(post: ParsedPost) -> str:
             <meta http-equiv="refresh" content="0; url={escape(post.url)}">
             <meta name="twitter:card" content="player">
             <meta name="theme-color" content="{color}">
-            <!-- Last Commit Date: {last_commit['date']} -->
-            <!-- Last Commit Hash: {last_commit['hash']} -->
+            <!-- Last Commit Hash: {LAST_COMMIT_HASH} -->
         </head>
         </html>''')
 
@@ -698,8 +695,7 @@ def format_full_post_embed(post: ParsedPost) -> str:
             <meta http-equiv="refresh" content="0; url={escape(post.url)}">
             <meta name="twitter:card" content="summary_large_image">
             <meta name="theme-color" content="#0866ff">
-            <!-- Last Commit Date: {last_commit['date']} -->
-            <!-- Last Commit Hash: {last_commit['hash']} -->
+            <!-- Last Commit Hash: {LAST_COMMIT_HASH} -->
         </head>
         </html>''')
 
